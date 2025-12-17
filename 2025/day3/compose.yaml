@@ -1,0 +1,7 @@
+﻿services:
+  consoleapp1advent_of_code_2025_day3:
+    image: consoleapp1advent_of_code_2025_day3
+    build:
+      context: .
+      dockerfile: ConsoleApp1advent_of_code_2025_day3/Dockerfile
+

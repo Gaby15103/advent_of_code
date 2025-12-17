@@ -1,0 +1,43 @@
+def count_accessible(input)
+  grid = input.split("\n").map(&:chars)
+  h = grid.length
+  w = grid[0].length
+
+  directions = [
+    [-1,-1], [-1,0], [-1,1],
+    [ 0,-1],         [ 0,1],
+    [ 1,-1], [ 1,0], [ 1,1]
+  ]
+
+  total_removed = 0
+
+  loop do
+    removed_this_round = []
+
+    (0...h).each do |y|
+      (0...w).each do |x|
+        next unless grid[y][x] == '@'
+
+        neighbors = directions.count do |dy, dx|
+          ny = y + dy
+          nx = x + dx
+          ny.between?(0,h-1) && nx.between?(0,w-1) && grid[ny][nx] == '@'
+        end
+
+        removed_this_round << [y,x] if neighbors < 4
+      end
+    end
+
+    break if removed_this_round.empty?
+
+    removed_this_round.each do |y,x|
+      grid[y][x] = '.'
+    end
+
+    total_removed += removed_this_round.length
+  end
+
+  total_removed
+end
+
+puts count_accessible(File.read("input.txt"))
